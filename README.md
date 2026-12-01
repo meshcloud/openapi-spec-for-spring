@@ -1,8 +1,8 @@
 # OpenAPI Spec for Spring
 
-[![build](https://github.com/meshcloud/openapi-spec-for-spring/actions/workflows/build.yml/badge.svg?branch=spring-boot-3.x)](https://github.com/meshcloud/openapi-spec-for-spring/actions/workflows/build.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x&metric=alert_status)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x&metric=coverage)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x)
+[![build](https://github.com/meshcloud/openapi-spec-for-spring/actions/workflows/build.yml/badge.svg?branch=spring-boot-4.x)](https://github.com/meshcloud/openapi-spec-for-spring/actions/workflows/build.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-4.x&metric=alert_status)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-4.x)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-4.x&metric=coverage)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-4.x)
 
 This library builds an [OpenAPI 3](https://github.com/OAI/OpenAPI-Specification) spec at runtime for a
 [Spring Boot](https://spring.io/projects/spring-boot) application. It reads the Spring WebMVC handler methods and
@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-  implementation('io.meshcloud.openapispecforspring:openapi-spec-for-spring-boot3-starter:1.0.0')
+  implementation('io.meshcloud.openapispecforspring:openapi-spec-for-spring-boot4-starter:1.0.0')
 }
 ```
 
@@ -47,6 +47,21 @@ Put `gpr.user` and `gpr.token` in `~/.gradle/gradle.properties`.
 When the application runs, it serves the spec at `/v3/api-docs` as JSON. It also serves YAML to requests that accept
 YAML when the application has `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` on its classpath. See
 the [WebMVC demo](demo/openapi-spec-for-spring-demo-webmvc).
+
+## Jackson
+
+The library derives the schemas with Jackson 2 (`com.fasterxml.jackson`), while Spring Boot 4 writes the responses
+with Jackson 3. It reads the annotations of `com.fasterxml.jackson.annotation`, which both Jackson versions use. It
+does not read the annotations of `tools.jackson.databind.annotation`.
+
+For the format of `java.time` types, the library reads the application's Jackson 2 `ObjectMapper`. Spring Boot 4
+creates that bean only with `org.springframework.boot:spring-boot-jackson2` on the classpath. Without it, set
+`openapi-spec-for-spring.extension.java8.time.format` to `ISO8601` or `UNIX_EPOCH_SECONDS`.
+
+## Spring Data
+
+When the application has Spring Data and `org.springframework.boot:spring-boot-data-commons` on its classpath, the
+spec describes a `Pageable` handler parameter as the query parameters for page, size and sort.
 
 ## Spring HATEOAS
 
@@ -67,16 +82,16 @@ off.
 
 ## Branches and versions
 
-Each Spring Boot major version has its own branch, for example `spring-boot-3.x`. The Spring Boot major is part of the
-artifactId, for example `openapi-spec-for-spring-boot3-starter`.
+Each Spring Boot major version has its own branch, for example `spring-boot-4.x`. The Spring Boot major is part of the
+artifactId, for example `openapi-spec-for-spring-boot4-starter`.
 
-A release is a tag `<branch>-v<semver>` on that branch, for example `spring-boot-3.x-v1.0.0`. The artifact version is
+A release is a tag `<branch>-v<semver>` on that branch, for example `spring-boot-4.x-v1.0.0`. The artifact version is
 the semver part, here `1.0.0`.
 
-Each push to `spring-boot-3.x` also publishes the version `spring-boot-3.x-SNAPSHOT`, and each pull request from a
-branch of this repository publishes `spring-boot-3.x-PR-<number>-SNAPSHOT`, which is deleted when the pull request
+Each push to `spring-boot-4.x` also publishes the version `spring-boot-4.x-SNAPSHOT`, and each pull request from a
+branch of this repository publishes `spring-boot-4.x-PR-<number>-SNAPSHOT`, which is deleted when the pull request
 closes. To try a change before its release, depend on such a version, for example
-`io.meshcloud.openapispecforspring:openapi-spec-for-spring-boot3-starter:spring-boot-3.x-SNAPSHOT`.
+`io.meshcloud.openapispecforspring:openapi-spec-for-spring-boot4-starter:spring-boot-4.x-SNAPSHOT`.
 
 ## Configuration properties
 

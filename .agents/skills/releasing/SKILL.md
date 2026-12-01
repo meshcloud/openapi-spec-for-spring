@@ -4,7 +4,7 @@ description: Release a version of the library from a spring-boot-*.x branch.
 disable-model-invocation: true
 ---
 
-A release is a tag `<branch>-v<semver>` on a commit of that branch, for example `spring-boot-3.x-v1.0.0`. The
+A release is a tag `<branch>-v<semver>` on a commit of that branch, for example `spring-boot-4.x-v1.0.0`. The
 `release` workflow (`.github/workflows/release.yml`) does the rest:
 
 1. It fails unless the tagged commit is on the branch named in the tag.
@@ -16,9 +16,9 @@ Packages keeps the published version anyway, so treat a pushed tag as final. Che
 
 ```sh
 git fetch origin
-git --no-pager log --oneline -1 origin/spring-boot-3.x
-git tag spring-boot-3.x-v1.0.0 origin/spring-boot-3.x
-git push origin spring-boot-3.x-v1.0.0
+git --no-pager log --oneline -1 origin/spring-boot-4.x
+git tag spring-boot-4.x-v1.0.0 origin/spring-boot-4.x
+git push origin spring-boot-4.x-v1.0.0
 ```
 
 Pick the version by semver against the previous tag on the same branch. A change to an interface in
