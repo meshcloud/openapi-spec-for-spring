@@ -45,18 +45,20 @@ dependencies {
 Put `gpr.user` and `gpr.token` in `~/.gradle/gradle.properties`.
 
 When the application runs, it serves the spec at `/v3/api-docs` as JSON. It also serves YAML to requests that accept
-YAML when the application has `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` on its classpath. See
+YAML when the application has `tools.jackson.dataformat:jackson-dataformat-yaml` on its classpath. See
 the [WebMVC demo](demo/openapi-spec-for-spring-demo-webmvc).
 
 ## Jackson
 
-The library derives the schemas with Jackson 2 (`com.fasterxml.jackson`), while Spring Boot 4 writes the responses
-with Jackson 3. It reads the annotations of `com.fasterxml.jackson.annotation`, which both Jackson versions use. It
-does not read the annotations of `tools.jackson.databind.annotation`.
+The library derives the schemas with Jackson 3 (`tools.jackson`), the version that Spring Boot 4 writes the responses
+with. Its interfaces, for example `SchemaCustomizer`, take Jackson 3 types such as `tools.jackson.databind.JavaType`.
 
-For the format of `java.time` types, the library reads the application's Jackson 2 `ObjectMapper`. Spring Boot 4
-creates that bean only with `org.springframework.boot:spring-boot-jackson2` on the classpath. Without it, set
-`openapi-spec-for-spring.extension.java8.time.format` to `ISO8601` or `UNIX_EPOCH_SECONDS`.
+The library's own mapper has the defaults of Jackson 2 (`configureForJackson2()`), so the spec of an application
+stays the same when the application moves from Spring Boot 3. To derive the schemas from the application's own Jackson
+configuration, define an `OpenApiObjectMapperSupplier` bean that returns the application's `JsonMapper` for
+`SCHEMA_BUILDING`.
+
+For the format of `java.time` types, the library reads the `JsonMapper` bean that Spring Boot configures.
 
 ## Spring Data
 
