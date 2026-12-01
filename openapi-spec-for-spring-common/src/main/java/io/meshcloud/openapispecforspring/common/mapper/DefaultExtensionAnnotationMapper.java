@@ -21,8 +21,6 @@
 
 package io.meshcloud.openapispecforspring.common.mapper;
 
-import static org.apache.commons.lang3.StringUtils.prependIfMissing;
-
 import io.meshcloud.openapispecforspring.common.util.OpenApiMapUtils;
 import io.swagger.v3.oas.annotations.extensions.Extension;
 import io.swagger.v3.oas.annotations.extensions.ExtensionProperty;
@@ -62,7 +60,7 @@ public class DefaultExtensionAnnotationMapper implements ExtensionAnnotationMapp
     }
 
     private String prependPrefix(String name) {
-        return prependIfMissing(name, EXTENSION_PROPERTY_PREFIX);
+        return name.startsWith(EXTENSION_PROPERTY_PREFIX) ? name : EXTENSION_PROPERTY_PREFIX + name;
     }
 
     private Object getPossiblyParsedPropertyValue(ExtensionProperty property) {

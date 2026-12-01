@@ -12,7 +12,7 @@ group = 'io.meshcloud.openapi-spec-for-spring.platform'
 javaPlatform.allowDependencies()
 
 dependencies {
-  api(platform('org.springframework.boot:spring-boot-dependencies:3.5.16'))
+  api(platform('org.springframework.boot:spring-boot-dependencies:4.0.10'))
 
   constraints {
     api('org.projectlombok:lombok:1.18.48')

@@ -10,7 +10,7 @@ application {
 }
 
 dependencies {
-  implementation('org.springframework.boot:spring-boot-starter-web') {
+  implementation('org.springframework.boot:spring-boot-starter-webmvc') {
     exclude(group: 'org.yaml', module: 'snakeyaml')
   }
   implementation(project(':openapi-spec-for-spring-starter'))

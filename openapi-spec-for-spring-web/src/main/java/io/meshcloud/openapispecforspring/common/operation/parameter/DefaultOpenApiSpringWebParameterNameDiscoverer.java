@@ -51,7 +51,7 @@ public class DefaultOpenApiSpringWebParameterNameDiscoverer implements OpenApiSp
     @Override
     @Nullable
     public List<String> getParameterNames(Method method) {
-        String[] parameterNames = delegate.getParameterNames(method);
+        @Nullable String @Nullable [] parameterNames = delegate.getParameterNames(method);
         if (parameterNames == null) {
             return null;
         }

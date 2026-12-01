@@ -9,7 +9,9 @@ dependencies {
 
   compileOnly('org.springframework:spring-web')
   compileOnly('org.springframework.data:spring-data-commons')
+  compileOnly('org.springframework.boot:spring-boot-data-commons')
   testImplementation('org.springframework.data:spring-data-commons')
+  testImplementation('org.springframework.boot:spring-boot-data-commons')
   testImplementation('org.springframework:spring-web')
 
   annotationProcessor('org.springframework.boot:spring-boot-autoconfigure-processor')

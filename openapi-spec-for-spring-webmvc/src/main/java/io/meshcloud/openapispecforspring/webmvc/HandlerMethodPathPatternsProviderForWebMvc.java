@@ -22,24 +22,10 @@
 package io.meshcloud.openapispecforspring.webmvc;
 
 import java.util.Set;
-import java.util.stream.Collectors;
-import org.springframework.web.servlet.mvc.condition.PathPatternsRequestCondition;
-import org.springframework.web.servlet.mvc.condition.PatternsRequestCondition;
 import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
-import org.springframework.web.util.pattern.PathPattern;
 
 public class HandlerMethodPathPatternsProviderForWebMvc {
     public Set<String> findPatterns(RequestMappingInfo requestMappingInfo) {
-        PatternsRequestCondition patternsCondition = requestMappingInfo.getPatternsCondition();
-        PathPatternsRequestCondition pathPatternsCondition = requestMappingInfo.getPathPatternsCondition();
-        if (patternsCondition != null) {
-            return patternsCondition.getPatterns();
-        } else if (pathPatternsCondition != null) {
-            return pathPatternsCondition.getPatterns().stream()
-                    .map(PathPattern::getPatternString)
-                    .collect(Collectors.toSet());
-        }
-        throw new IllegalStateException(
-                "The given requestMappingInfo instance does neither have patternsCondition nor pathPatternsCondition");
+        return requestMappingInfo.getPatternValues();
     }
 }

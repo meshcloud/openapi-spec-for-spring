@@ -25,15 +25,15 @@ import io.meshcloud.openapispecforspring.data.PageableParameterExpander;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.data.autoconfigure.web.DataWebProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.SortHandlerMethodArgumentResolver;
 
-@ConditionalOnClass(Pageable.class)
+@ConditionalOnClass({Pageable.class, DataWebProperties.class})
 @Conditional(OpenApiDataConfigurationProperties.EnabledCondition.class)
 @EnableConfigurationProperties(OpenApiDataConfigurationProperties.class)
 public class OpenApiSpecDataAutoConfiguration {
@@ -41,10 +41,10 @@ public class OpenApiSpecDataAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public PageableParameterExpander defaultPageableParameterExpander(
-            ObjectProvider<SpringDataWebProperties> springDataWebProperties,
+            ObjectProvider<DataWebProperties> dataWebProperties,
             ObjectProvider<PageableHandlerMethodArgumentResolver> pageableResolver,
             ObjectProvider<SortHandlerMethodArgumentResolver> sortResolver) {
         return new PageableParameterExpander(
-                springDataWebProperties.getIfAvailable(SpringDataWebProperties::new), pageableResolver, sortResolver);
+                dataWebProperties.getIfAvailable(DataWebProperties::new), pageableResolver, sortResolver);
     }
 }

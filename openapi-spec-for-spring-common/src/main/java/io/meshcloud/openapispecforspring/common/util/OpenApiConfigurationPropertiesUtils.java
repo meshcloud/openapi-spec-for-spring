@@ -27,6 +27,7 @@ import java.util.function.Predicate;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionMessage;
 import org.springframework.boot.autoconfigure.condition.ConditionOutcome;
 import org.springframework.boot.autoconfigure.condition.SpringBootCondition;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -47,7 +48,7 @@ public class OpenApiConfigurationPropertiesUtils {
 
         @Override
         public ConditionOutcome getMatchOutcome(ConditionContext context, AnnotatedTypeMetadata metadata) {
-            return new ConditionOutcome(predicate.test(bindProperties(context)), (String) null);
+            return new ConditionOutcome(predicate.test(bindProperties(context)), ConditionMessage.empty());
         }
 
         private T bindProperties(ConditionContext context) {

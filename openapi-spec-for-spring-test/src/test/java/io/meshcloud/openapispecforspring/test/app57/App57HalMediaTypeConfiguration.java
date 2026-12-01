@@ -1,15 +1,15 @@
 package io.meshcloud.openapispecforspring.test.app57;
 
-import com.fasterxml.jackson.databind.Module;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.hateoas.config.HypermediaMappingInformation;
 import org.springframework.hateoas.mediatype.MessageResolver;
 import org.springframework.hateoas.mediatype.hal.CurieProvider;
-import org.springframework.hateoas.mediatype.hal.Jackson2HalModule;
+import org.springframework.hateoas.mediatype.hal.HalJacksonModule;
 import org.springframework.hateoas.server.LinkRelationProvider;
 import org.springframework.http.MediaType;
+import tools.jackson.databind.JacksonModule;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 class App57HalMediaTypeConfiguration implements HypermediaMappingInformation {
@@ -26,15 +26,14 @@ class App57HalMediaTypeConfiguration implements HypermediaMappingInformation {
     }
 
     @Override
-    public ObjectMapper configureObjectMapper(ObjectMapper mapper) {
-        mapper.registerModule(getJacksonModule());
-        mapper.setHandlerInstantiator(new Jackson2HalModule.HalHandlerInstantiator(
-                linkRelationProvider, CurieProvider.NONE, MessageResolver.DEFAULTS_ONLY));
-        return mapper;
+    public JsonMapper.Builder configureJsonMapper(JsonMapper.Builder builder) {
+        return builder.addModule(getJacksonModule())
+                .handlerInstantiator(new HalJacksonModule.HalHandlerInstantiator(
+                        linkRelationProvider, CurieProvider.NONE, MessageResolver.DEFAULTS_ONLY));
     }
 
     @Override
-    public Module getJacksonModule() {
-        return new Jackson2HalModule();
+    public JacksonModule getJacksonModule() {
+        return new HalJacksonModule();
     }
 }

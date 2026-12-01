@@ -40,7 +40,7 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties;
+import org.springframework.boot.data.autoconfigure.web.DataWebProperties;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.annotation.AnnotationUtils;
@@ -63,7 +63,7 @@ public class PageableParameterExpander implements SpringWebHandlerMethodParamete
     private static final Type SORT_TYPE =
             ResolvableType.forClassWithGenerics(List.class, String.class).getType();
 
-    private final SpringDataWebProperties springDataWebProperties;
+    private final DataWebProperties dataWebProperties;
     private final ObjectProvider<PageableHandlerMethodArgumentResolver> pageableResolver;
     private final ObjectProvider<SortHandlerMethodArgumentResolver> sortResolver;
 
@@ -120,8 +120,8 @@ public class PageableParameterExpander implements SpringWebHandlerMethodParamete
                 parameterName(resolver, invoke(resolver, "getPageParameterName", String.class), parameter),
                 parameterName(resolver, invoke(resolver, "getSizeParameterName", String.class), parameter),
                 sort == null
-                        ? buildPrefix(parameter, springDataWebProperties.getPageable())
-                                + springDataWebProperties.getSort().getSortParameter()
+                        ? buildPrefix(parameter, dataWebProperties.getPageable())
+                                + dataWebProperties.getSort().getSortParameter()
                         : invoke(sort, "getSortParameter", String.class, MethodParameter.class, parameter),
                 Boolean.TRUE.equals(invoke(resolver, "isOneIndexedParameters", Boolean.class)) ? 1 : 0,
                 invoke(resolver, "getMaxPageSize", Integer.class),
@@ -148,7 +148,7 @@ public class PageableParameterExpander implements SpringWebHandlerMethodParamete
     }
 
     private PageableSettings fromProperties(MethodParameter methodParameter) {
-        SpringDataWebProperties.Pageable pageable = springDataWebProperties.getPageable();
+        DataWebProperties.Pageable pageable = dataWebProperties.getPageable();
         Optional<PageableDefault> pageableDefault =
                 Optional.ofNullable(methodParameter.getParameterAnnotation(PageableDefault.class));
         int defaultSize = pageableDefault
@@ -158,7 +158,7 @@ public class PageableParameterExpander implements SpringWebHandlerMethodParamete
         return new PageableSettings(
                 prefix + pageable.getPageParameter(),
                 prefix + pageable.getSizeParameter(),
-                prefix + springDataWebProperties.getSort().getSortParameter(),
+                prefix + dataWebProperties.getSort().getSortParameter(),
                 pageable.isOneIndexedParameters() ? 1 : 0,
                 pageable.getMaxPageSize(),
                 PageRequest.of(pageableDefault.map(PageableDefault::page).orElse(0), defaultSize));
@@ -193,7 +193,7 @@ public class PageableParameterExpander implements SpringWebHandlerMethodParamete
         return resultType.cast(result);
     }
 
-    private static String buildPrefix(MethodParameter methodParameter, SpringDataWebProperties.Pageable pageable) {
+    private static String buildPrefix(MethodParameter methodParameter, DataWebProperties.Pageable pageable) {
         Qualifier qualifier = methodParameter.getParameterAnnotation(Qualifier.class);
         String qualifierPrefix = qualifier == null ? "" : qualifier.value() + pageable.getQualifierDelimiter();
         return pageable.getPrefix() + qualifierPrefix;

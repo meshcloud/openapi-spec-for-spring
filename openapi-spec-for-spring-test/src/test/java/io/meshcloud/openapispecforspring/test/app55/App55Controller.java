@@ -27,6 +27,7 @@ class App55Controller {
             @Nullable String nullable,
             @Deprecated @Nullable Integer deprecatedNullable) {}
 
+    @SuppressWarnings("deprecation")
     static class ClassDto {
         public String nonNull;
 

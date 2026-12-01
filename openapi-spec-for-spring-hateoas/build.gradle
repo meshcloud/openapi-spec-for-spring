@@ -8,6 +8,7 @@ dependencies {
   api(project(':openapi-spec-for-spring-autoconfigure'))
 
   compileOnly('org.springframework.hateoas:spring-hateoas')
+  compileOnly('tools.jackson.core:jackson-databind')
   testImplementation('org.springframework.hateoas:spring-hateoas')
 
   annotationProcessor('org.springframework.boot:spring-boot-autoconfigure-processor')

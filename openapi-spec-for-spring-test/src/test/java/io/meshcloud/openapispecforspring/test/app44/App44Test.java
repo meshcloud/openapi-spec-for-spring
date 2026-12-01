@@ -11,12 +11,10 @@ import io.meshcloud.openapispecforspring.test.AbstractOpenApiSpecWebMvcIntTest;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 
 class App44Test extends AbstractOpenApiSpecWebMvcIntTest {
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Test
     void ensureJacksonTypeNamesAreEqualWithSpec() throws Exception {
