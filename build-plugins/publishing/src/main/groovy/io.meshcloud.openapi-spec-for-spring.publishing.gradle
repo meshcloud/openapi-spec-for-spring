@@ -15,8 +15,8 @@ tasks.named('javadoc', Javadoc) {
   options.addBooleanOption('Werror', true)
 }
 
-// Publishes openapi-spec-for-spring-starter as openapi-spec-for-spring-boot3-starter.
-def springBootArtifactIdSuffix = '-boot3'
+// Publishes openapi-spec-for-spring-starter as openapi-spec-for-spring-boot4-starter.
+def springBootArtifactIdSuffix = '-boot4'
 def artifactIdBaseName = 'openapi-spec-for-spring'
 
 publishing {
