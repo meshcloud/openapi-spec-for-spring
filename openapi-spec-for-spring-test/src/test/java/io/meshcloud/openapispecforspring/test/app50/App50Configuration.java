@@ -1,6 +1,5 @@
 package io.meshcloud.openapispecforspring.test.app50;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialType;
@@ -15,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.core.convert.TypeDescriptor;
+import tools.jackson.databind.JavaType;
 
 @Configuration
 @RequiredArgsConstructor

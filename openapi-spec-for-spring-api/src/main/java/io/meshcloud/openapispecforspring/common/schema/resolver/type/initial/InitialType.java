@@ -21,11 +21,11 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.initial;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.databind.JavaType;
 
 /**
  * Initial type for running

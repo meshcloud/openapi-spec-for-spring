@@ -23,9 +23,6 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.type;
 
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaNameBuilder;
@@ -42,6 +39,9 @@ import java.util.stream.Stream;
 import lombok.EqualsAndHashCode;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 
 @RequiredArgsConstructor
 public class TypeResolverForMapLikeType implements InitialTypeBuilder, InitialSchemaBuilder, TypeResolver {
@@ -129,8 +129,12 @@ public class TypeResolverForMapLikeType implements InitialTypeBuilder, InitialSc
                 .map(constant -> {
                     try {
                         String json = objectMapper.writeValueAsString(Map.of(constant, 0));
-                        return objectMapper.readTree(json).fieldNames().next();
-                    } catch (JsonProcessingException e) {
+                        return objectMapper
+                                .readTree(json)
+                                .propertyNames()
+                                .iterator()
+                                .next();
+                    } catch (JacksonException e) {
                         throw new IllegalStateException("Cannot write map key " + constant, e);
                     }
                 })

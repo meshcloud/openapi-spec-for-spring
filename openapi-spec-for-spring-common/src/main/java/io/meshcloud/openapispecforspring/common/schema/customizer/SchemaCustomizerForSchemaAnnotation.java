@@ -26,7 +26,6 @@ import static io.meshcloud.openapispecforspring.common.util.OpenApiMapUtils.merg
 import static io.meshcloud.openapispecforspring.common.util.OpenApiObjectUtils.setIfNotEmpty;
 import static io.meshcloud.openapispecforspring.common.util.OpenApiStringUtils.setStringIfNotBlank;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.mapper.ExtensionAnnotationMapper;
 import io.meshcloud.openapispecforspring.common.mapper.ExternalDocumentationAnnotationMapper;
@@ -45,6 +44,7 @@ import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class SchemaCustomizerForSchemaAnnotation implements SchemaCustomizer {

@@ -24,7 +24,6 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.type.initial;
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 import static io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils.earlierThan;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
@@ -32,6 +31,7 @@ import io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupp
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class InitialTypeBuilderForSchemaAnnotation implements InitialTypeBuilder {

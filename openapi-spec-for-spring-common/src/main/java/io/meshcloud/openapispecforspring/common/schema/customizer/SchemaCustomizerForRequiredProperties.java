@@ -23,10 +23,10 @@ package io.meshcloud.openapispecforspring.common.schema.customizer;
 
 import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import java.util.Map;
+import tools.jackson.databind.JavaType;
 
 public class SchemaCustomizerForRequiredProperties implements SchemaPropertiesCustomizer {
     @Override

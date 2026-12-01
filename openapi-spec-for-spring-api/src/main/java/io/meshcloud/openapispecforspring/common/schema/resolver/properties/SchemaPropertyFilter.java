@@ -21,12 +21,12 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.properties;
 
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.cfg.MapperConfig;
-import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.BeanPropertyDefinition;
 
 /**
  * Filter for properties, used by default implementation of {@link SchemaPropertiesResolver}.

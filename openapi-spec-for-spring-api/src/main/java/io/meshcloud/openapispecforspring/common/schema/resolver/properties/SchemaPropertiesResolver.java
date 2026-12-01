@@ -21,11 +21,11 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.properties;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils;
 import java.util.Map;
+import tools.jackson.databind.JavaType;
 
 /**
  * Properties resolver for Jackson type.

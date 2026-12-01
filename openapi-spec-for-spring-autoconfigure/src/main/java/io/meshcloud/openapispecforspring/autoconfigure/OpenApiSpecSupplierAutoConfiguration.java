@@ -21,7 +21,6 @@
 
 package io.meshcloud.openapispecforspring.autoconfigure;
 
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.supplier.DefaultOpenAPIDefinitionAnnotationSupplier;
 import io.meshcloud.openapispecforspring.common.supplier.DefaultOpenApiObjectMapperSupplier;
@@ -39,6 +38,7 @@ import io.meshcloud.openapispecforspring.common.supplier.OpenApiYamlMapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
+import tools.jackson.dataformat.yaml.YAMLFactory;
 
 public class OpenApiSpecSupplierAutoConfiguration {
     @Bean

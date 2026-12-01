@@ -24,7 +24,6 @@ package io.meshcloud.openapispecforspring.common.web;
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.OPEN_API_JSON;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.meshcloud.openapispecforspring.common.OpenApiConfigurationProperties;
 import io.meshcloud.openapispecforspring.common.OpenApiSpecBuilder;
 import io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier;
@@ -83,12 +82,12 @@ public class OpenApiResource {
                         () -> new IllegalStateException("No method found with name " + methodName + " on " + clazz));
     }
 
-    public String getOpenApiAsJson() throws JsonProcessingException {
+    public String getOpenApiAsJson() {
         OpenApi openApi = openApiSpecBuilder.buildOpenApi();
         return objectMapperSupplier.get(OPEN_API_JSON).writeValueAsString(openApi);
     }
 
-    public String getOpenApiAsYaml() throws JsonProcessingException {
+    public String getOpenApiAsYaml() {
         OpenApi openApi = openApiSpecBuilder.buildOpenApi();
         return Objects.requireNonNull(openApiYamlMapper).map(openApi);
     }

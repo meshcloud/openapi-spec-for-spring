@@ -21,8 +21,8 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.properties;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
+import tools.jackson.databind.JavaType;
 
 /**
  * A resolved schema property.

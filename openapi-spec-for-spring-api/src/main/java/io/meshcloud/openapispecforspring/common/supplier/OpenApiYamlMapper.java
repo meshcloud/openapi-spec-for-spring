@@ -21,10 +21,9 @@
 
 package io.meshcloud.openapispecforspring.common.supplier;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.meshcloud.openapispecforspring.model.OpenApi;
 
 @FunctionalInterface
 public interface OpenApiYamlMapper {
-    String map(OpenApi openApi) throws JsonProcessingException;
+    String map(OpenApi openApi);
 }

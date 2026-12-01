@@ -20,11 +20,11 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.initial;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.JsonNode;
 
 public class InitialSchemaBuilderForAnyValue implements InitialSchemaBuilder {
 

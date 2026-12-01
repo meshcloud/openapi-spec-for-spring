@@ -31,9 +31,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.customizer.SchemaPropertiesCustomizer;
@@ -45,6 +42,7 @@ import io.meshcloud.openapispecforspring.common.schema.resolver.type.TypeResolve
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialSchemaBuilder;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialType;
 import io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier;
+import io.meshcloud.openapispecforspring.common.util.OpenApiJacksonUtils;
 import io.meshcloud.openapispecforspring.common.util.OpenApiSealedClassUtils;
 import io.meshcloud.openapispecforspring.model.media.Discriminator;
 import io.meshcloud.openapispecforspring.model.media.Schema;
@@ -65,6 +63,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.annotation.AnnotationUtils;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 
 @RequiredArgsConstructor
 @Slf4j
@@ -201,9 +202,7 @@ public class TypeResolverForJacksonPolymorphism
 
     private boolean hasJacksonProperty(SchemaResolver.Mode mode, JavaType javaType, String propertyName) {
         ObjectMapper objectMapper = objectMapperSupplier.get(SCHEMA_BUILDING);
-        BeanDescription beanDescription = mode == SchemaResolver.Mode.FOR_DESERIALIZATION
-                ? objectMapper.getDeserializationConfig().introspect(javaType)
-                : objectMapper.getSerializationConfig().introspect(javaType);
+        BeanDescription beanDescription = OpenApiJacksonUtils.introspect(objectMapper, mode, javaType);
         return beanDescription.findProperties().stream()
                 .anyMatch(property -> property.getName().equals(propertyName));
     }
@@ -321,7 +320,7 @@ public class TypeResolverForJacksonPolymorphism
         return jsonTypeInfo.use() == JsonTypeInfo.Id.NAME ? jacksonDefaultTypeName(subclass) : "";
     }
 
-    // Follows com.fasterxml.jackson.databind.jsontype.impl.TypeNameIdResolver._defaultTypeId.
+    // Follows tools.jackson.databind.jsontype.impl.TypeNameIdResolver._defaultTypeId.
     private static String jacksonDefaultTypeName(Class<?> subclass) {
         String className = subclass.getName();
         return className.substring(className.lastIndexOf('.') + 1);
@@ -329,7 +328,7 @@ public class TypeResolverForJacksonPolymorphism
 
     private String findTypeName(JsonSubTypes.Type type) {
         // Note: Jackson handles inner non-static classes containing $ actually somewhat different,
-        // see com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver._idFrom
+        // see tools.jackson.databind.jsontype.impl.ClassNameIdResolver._idFrom
         return StringUtils.isNotBlank(type.name()) ? type.name() : type.value().getName();
     }
 

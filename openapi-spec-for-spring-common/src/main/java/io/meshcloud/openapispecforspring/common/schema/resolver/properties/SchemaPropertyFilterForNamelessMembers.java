@@ -23,12 +23,12 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.properties;
 
 import static io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils.earlierThan;
 
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.cfg.MapperConfig;
-import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import org.apache.commons.lang3.StringUtils;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.BeanPropertyDefinition;
 
 public class SchemaPropertyFilterForNamelessMembers implements SchemaPropertyFilter {
     // Run a little earlier to get rid of weird properties early

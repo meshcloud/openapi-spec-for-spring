@@ -22,10 +22,10 @@
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.jackson;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaNameBuilder;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class DefaultJacksonPolymorphismTypeSchemaNameBuilder implements JacksonPolymorphismTypeSchemaNameBuilder {

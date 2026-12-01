@@ -25,8 +25,6 @@ import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMap
 import static io.meshcloud.openapispecforspring.common.util.OpenApiMapUtils.buildStringMapFromStream;
 import static io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils.laterThan;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.customizer.SchemaPropertiesCustomizer;
 import io.meshcloud.openapispecforspring.common.schema.customizer.SchemaPropertiesCustomizer.SchemaPropertyCustomizer;
@@ -48,6 +46,8 @@ import lombok.EqualsAndHashCode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 @Slf4j
@@ -118,7 +118,7 @@ public class TypeResolverForObject implements InitialSchemaBuilder, TypeResolver
     private String getSchemaSnapshot(Schema schema) {
         try {
             return objectMapperSupplier.get(SCHEMA_BUILDING).writeValueAsString(schema);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Cannot serialized schema for snapshot", e);
         }
     }

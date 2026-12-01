@@ -20,13 +20,13 @@
 
 package io.meshcloud.openapispecforspring.hateoas;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaNameBuilder;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class DefaultHalSchemaNameBuilder implements HalSchemaNameBuilder {

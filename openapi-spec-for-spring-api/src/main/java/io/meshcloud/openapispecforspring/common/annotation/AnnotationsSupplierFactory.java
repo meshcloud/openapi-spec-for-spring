@@ -21,9 +21,9 @@
 
 package io.meshcloud.openapispecforspring.common.annotation;
 
-import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
+import tools.jackson.databind.introspect.AnnotatedMember;
 
 /**
  * Factory for {@link AnnotationsSupplier}. Can be autowired as bean.

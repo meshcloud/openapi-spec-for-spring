@@ -21,8 +21,8 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.model.media.Schema;
+import tools.jackson.databind.JavaType;
 
 /**
  * Builder for {@link Schema#getName() schema name}.

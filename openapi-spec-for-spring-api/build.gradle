@@ -7,6 +7,6 @@ description = 'OpenAPI Spec for Spring :: API'
 dependencies {
   api(project(':openapi-spec-for-spring-model'))
   api('org.springframework:spring-core')
-  api('com.fasterxml.jackson.core:jackson-databind')
+  api('tools.jackson.core:jackson-databind')
   api('io.swagger.core.v3:swagger-annotations')
 }

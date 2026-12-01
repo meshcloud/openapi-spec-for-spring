@@ -21,13 +21,13 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.spring;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialType;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialTypeBuilder;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
+import tools.jackson.databind.JavaType;
 
 public class SpringWebResponseEntityInitialTypeBuilder implements InitialTypeBuilder {
 

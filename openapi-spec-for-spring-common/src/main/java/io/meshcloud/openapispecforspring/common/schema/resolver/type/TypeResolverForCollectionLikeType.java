@@ -21,7 +21,6 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.type;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialSchemaBuilder;
@@ -31,6 +30,7 @@ import io.meshcloud.openapispecforspring.model.media.Schema;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class TypeResolverForCollectionLikeType implements InitialTypeBuilder, InitialSchemaBuilder, TypeResolver {

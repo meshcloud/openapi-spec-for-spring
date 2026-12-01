@@ -23,9 +23,6 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.type;
 
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.type.ResolvedRecursiveType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.mapper.ExtensionAnnotationMapper;
@@ -48,6 +45,9 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.type.ResolvedRecursiveType;
 
 @RequiredArgsConstructor
 public class TypeResolverForCollectionLikeTypeSupport {
@@ -111,7 +111,7 @@ public class TypeResolverForCollectionLikeTypeSupport {
     private String getSchemaSnapshot(Schema schema) {
         try {
             return objectMapperSupplier.get(SCHEMA_BUILDING).writeValueAsString(schema);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Cannot serialized schema for snapshot", e);
         }
     }

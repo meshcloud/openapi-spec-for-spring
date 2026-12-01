@@ -21,11 +21,11 @@
 
 package io.meshcloud.openapispecforspring.common.schema.customizer;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.NullnessDetector;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class SchemaCustomizerForNullable implements SchemaCustomizer {

@@ -23,11 +23,6 @@ package io.meshcloud.openapispecforspring.hateoas;
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 import static io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils.laterThan;
 
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.cfg.MapperConfig;
-import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
-import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.schema.resolver.properties.SchemaPropertiesResolver;
@@ -38,6 +33,11 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.Links;
 import org.springframework.hateoas.RepresentationModel;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.AnnotatedMember;
+import tools.jackson.databind.introspect.BeanPropertyDefinition;
 
 /**
  * Keep in step with {@link org.springframework.hateoas.mediatype.hal.RepresentationModelMixin}.

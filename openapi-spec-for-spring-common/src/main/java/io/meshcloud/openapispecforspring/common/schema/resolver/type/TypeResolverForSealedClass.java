@@ -23,7 +23,6 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.type;
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaNameBuilder;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
@@ -37,6 +36,7 @@ import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.JavaType;
 
 /**
  * Without {@code @JsonTypeInfo}, Jackson writes a sealed type as its concrete subclass, so the schema is anyOf the

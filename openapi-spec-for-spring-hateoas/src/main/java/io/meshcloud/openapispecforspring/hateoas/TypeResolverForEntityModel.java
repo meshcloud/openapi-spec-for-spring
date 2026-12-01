@@ -22,7 +22,6 @@ package io.meshcloud.openapispecforspring.hateoas;
 
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
@@ -39,6 +38,7 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.Links;
+import tools.jackson.databind.JavaType;
 
 @RequiredArgsConstructor
 public class TypeResolverForEntityModel implements InitialSchemaBuilder, TypeResolver {

@@ -21,11 +21,11 @@
 
 package io.meshcloud.openapispecforspring.common.schema.customizer;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import java.util.Map;
+import tools.jackson.databind.JavaType;
 
 /**
  * Customizer for {@link Schema} properties. As properties

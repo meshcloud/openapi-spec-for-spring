@@ -20,10 +20,10 @@
 
 package io.meshcloud.openapispecforspring.hateoas;
 
-import com.fasterxml.jackson.databind.JavaType;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.springframework.hateoas.EntityModel;
+import tools.jackson.databind.JavaType;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 final class HalModelTypes {

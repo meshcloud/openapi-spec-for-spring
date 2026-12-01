@@ -1,6 +1,6 @@
 package io.meshcloud.openapispecforspring.test.app63
 
-import com.fasterxml.jackson.databind.JsonNode
+import tools.jackson.databind.JsonNode
 import io.swagger.v3.oas.annotations.media.Schema
 
 data class App63Plant(

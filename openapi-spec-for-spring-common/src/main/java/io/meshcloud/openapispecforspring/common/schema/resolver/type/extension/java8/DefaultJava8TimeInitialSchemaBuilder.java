@@ -21,14 +21,12 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.java8;
 
-import static com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS;
-import static com.fasterxml.jackson.databind.SerializationFeature.WRITE_DURATIONS_AS_TIMESTAMPS;
 import static io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.java8.Java8TimeTypeResolverConfigurationProperties.Format.INFER_FROM_OBJECT_MAPPER;
 import static io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.java8.Java8TimeTypeResolverConfigurationProperties.Format.ISO8601;
 import static io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.java8.Java8TimeTypeResolverConfigurationProperties.Format.UNIX_EPOCH_SECONDS;
+import static tools.jackson.databind.cfg.DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS;
+import static tools.jackson.databind.cfg.DateTimeFeature.WRITE_DURATIONS_AS_TIMESTAMPS;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.java8.Java8TimeTypeResolverConfigurationProperties.Format;
 import io.meshcloud.openapispecforspring.common.schema.resolver.type.initial.InitialType;
@@ -50,6 +48,8 @@ import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.DateTimeFeature;
 
 @RequiredArgsConstructor
 public class DefaultJava8TimeInitialSchemaBuilder implements Java8TimeInitialSchemaBuilder {
@@ -106,13 +106,13 @@ public class DefaultJava8TimeInitialSchemaBuilder implements Java8TimeInitialSch
         return null;
     }
 
-    private Format getFormat(SerializationFeature serializationFeature) {
+    private Format getFormat(DateTimeFeature dateTimeFeature) {
         if (properties.getFormat() == INFER_FROM_OBJECT_MAPPER) {
             if (objectMapper == null) {
                 throw new IllegalStateException(
                         "Cannot infer format from object mapper without object mapper being present");
             }
-            return objectMapper.isEnabled(serializationFeature) ? UNIX_EPOCH_SECONDS : ISO8601;
+            return objectMapper.isEnabled(dateTimeFeature) ? UNIX_EPOCH_SECONDS : ISO8601;
         }
         return properties.getFormat();
     }

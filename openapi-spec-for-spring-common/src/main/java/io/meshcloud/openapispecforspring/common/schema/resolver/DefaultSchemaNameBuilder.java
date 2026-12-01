@@ -21,8 +21,8 @@
 
 package io.meshcloud.openapispecforspring.common.schema.resolver;
 
-import com.fasterxml.jackson.databind.JavaType;
 import org.springframework.util.ClassUtils;
+import tools.jackson.databind.JavaType;
 
 public class DefaultSchemaNameBuilder implements SchemaNameBuilder {
     @Override

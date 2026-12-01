@@ -23,9 +23,9 @@ package io.meshcloud.openapispecforspring.common.mapper;
 
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.PARSABLE_VALUE_MAPPER;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.core.JacksonException;
 
 @RequiredArgsConstructor
 public class DefaultParsableValueMapper implements ParsableValueMapper {
@@ -36,7 +36,7 @@ public class DefaultParsableValueMapper implements ParsableValueMapper {
     public Object parse(String value) {
         try {
             return objectMapperSupplier.get(PARSABLE_VALUE_MAPPER).readTree(value);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // not a JSON string, return value as is
             return value;
         }

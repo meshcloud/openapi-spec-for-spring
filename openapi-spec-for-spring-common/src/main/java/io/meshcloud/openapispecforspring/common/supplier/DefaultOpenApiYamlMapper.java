@@ -21,25 +21,26 @@
 
 package io.meshcloud.openapispecforspring.common.supplier;
 
-import static com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature.MINIMIZE_QUOTES;
-import static com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature.WRITE_DOC_START_MARKER;
+import static tools.jackson.dataformat.yaml.YAMLWriteFeature.MINIMIZE_QUOTES;
+import static tools.jackson.dataformat.yaml.YAMLWriteFeature.WRITE_DOC_START_MARKER;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import io.meshcloud.openapispecforspring.model.OpenApi;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 
 public class DefaultOpenApiYamlMapper implements OpenApiYamlMapper {
 
-    private static final ObjectMapper YAML_MAPPER = new YAMLMapper(new YAMLFactory())
-            .configure(MINIMIZE_QUOTES, true)
-            .configure(WRITE_DOC_START_MARKER, false)
-            .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
+    private static final ObjectMapper YAML_MAPPER = YAMLMapper.builder()
+            .configureForJackson2()
+            .enable(MINIMIZE_QUOTES)
+            .disable(WRITE_DOC_START_MARKER)
+            .changeDefaultPropertyInclusion(inclusion ->
+                    JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.NON_NULL))
+            .build();
 
     @Override
-    public String map(OpenApi openApi) throws JsonProcessingException {
+    public String map(OpenApi openApi) {
         return YAML_MAPPER.writeValueAsString(openApi);
     }
 }

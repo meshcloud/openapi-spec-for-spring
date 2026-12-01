@@ -21,7 +21,7 @@
 
 package io.meshcloud.openapispecforspring.common.supplier;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Supplier for Jackson's object mapper.

@@ -22,8 +22,8 @@
 package io.meshcloud.openapispecforspring.common.schema.resolver.type.extension.jackson;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
+import tools.jackson.databind.JavaType;
 
 /**
  * Interface allowing to customize the schema name for the type property field.

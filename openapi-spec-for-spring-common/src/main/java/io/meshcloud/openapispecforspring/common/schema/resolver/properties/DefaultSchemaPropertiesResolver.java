@@ -23,20 +23,12 @@ package io.meshcloud.openapispecforspring.common.schema.resolver.properties;
 
 import static io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier.Purpose.SCHEMA_BUILDING;
 
-import com.fasterxml.jackson.databind.AnnotationIntrospector;
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.cfg.MapperConfig;
-import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
-import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
-import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaBuildMemo;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.supplier.OpenApiObjectMapperSupplier;
+import io.meshcloud.openapispecforspring.common.util.OpenApiJacksonUtils;
 import io.meshcloud.openapispecforspring.common.util.OpenApiMapUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.AccessMode;
@@ -57,6 +49,15 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.annotation.AnnotationUtils;
+import tools.jackson.databind.AnnotationIntrospector;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.AnnotatedMember;
+import tools.jackson.databind.introspect.AnnotatedMethod;
+import tools.jackson.databind.introspect.BeanPropertyDefinition;
 
 @RequiredArgsConstructor
 @Slf4j
@@ -128,8 +129,9 @@ public class DefaultSchemaPropertiesResolver implements SchemaPropertiesResolver
     private Map<String, SchemaProperty> findPropertiesForMode(
             SchemaResolver.Caller caller, JavaType javaType, AnnotationsSupplier annotationsSupplier) {
         ObjectMapper objectMapper = objectMapperSupplier.get(SCHEMA_BUILDING);
-        BeanDescription beanDescriptionForType = introspectJavaType(objectMapper, caller.getMode(), javaType);
-        MapperConfig<?> mapperConfig = getMapperConfig(objectMapper, caller.getMode());
+        BeanDescription beanDescriptionForType =
+                OpenApiJacksonUtils.introspect(objectMapper, caller.getMode(), javaType);
+        MapperConfig<?> mapperConfig = OpenApiJacksonUtils.mapperConfig(objectMapper, caller.getMode());
         return OpenApiMapUtils.buildStringMapFromStream(
                 inStableOrder(beanDescriptionForType, mapperConfig).stream()
                         .filter(property -> isAcceptedByAllPropertyFilters(
@@ -164,10 +166,11 @@ public class DefaultSchemaPropertiesResolver implements SchemaPropertiesResolver
 
     private static boolean hasExplicitPropertyOrder(BeanDescription beanDescription, MapperConfig<?> mapperConfig) {
         AnnotationIntrospector annotationIntrospector = mapperConfig.getAnnotationIntrospector();
-        String[] declaredOrder = annotationIntrospector.findSerializationPropertyOrder(beanDescription.getClassInfo());
+        String[] declaredOrder =
+                annotationIntrospector.findSerializationPropertyOrder(mapperConfig, beanDescription.getClassInfo());
         return (declaredOrder != null && declaredOrder.length > 0)
-                || Boolean.TRUE.equals(
-                        annotationIntrospector.findSerializationSortAlphabetically(beanDescription.getClassInfo()))
+                || Boolean.TRUE.equals(annotationIntrospector.findSerializationSortAlphabetically(
+                        mapperConfig, beanDescription.getClassInfo()))
                 || mapperConfig.isEnabled(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY);
     }
 
@@ -208,7 +211,7 @@ public class DefaultSchemaPropertiesResolver implements SchemaPropertiesResolver
 
     private static List<AnnotatedMember> findAnnotatedMembers(
             BeanPropertyDefinition property, SchemaResolver.Mode mode) {
-        // follows the algorithm of com.fasterxml.jackson.databind.introspect.POJOPropertyBuilder.getPrimaryType
+        // follows the algorithm of tools.jackson.databind.introspect.POJOPropertyBuilder.getPrimaryType
         // but enables finding annotations from any place (and not just finding a type)
         // if no annotated members are found, that property should be ignored for serialization/deserialization
         Stream<Optional<AnnotatedMember>> stream;
@@ -232,26 +235,6 @@ public class DefaultSchemaPropertiesResolver implements SchemaPropertiesResolver
             throw new IllegalStateException("Unknown schema resolver mode " + mode);
         }
         return stream.flatMap(Optional::stream).toList();
-    }
-
-    private static MapperConfig<?> getMapperConfig(ObjectMapper objectMapper, SchemaResolver.Mode mode) {
-        if (mode == SchemaResolver.Mode.FOR_DESERIALIZATION) {
-            return objectMapper.getDeserializationConfig();
-        } else if (mode == SchemaResolver.Mode.FOR_SERIALIZATION) {
-            return objectMapper.getSerializationConfig();
-        }
-        throw new IllegalStateException("Cannot find mapper config for schema resolver mode " + mode);
-    }
-
-    private static BeanDescription introspectJavaType(
-            ObjectMapper objectMapper, SchemaResolver.Mode mode, JavaType javaType) {
-        if (mode == SchemaResolver.Mode.FOR_DESERIALIZATION) {
-            return objectMapper.getDeserializationConfig().introspect(javaType);
-        } else if (mode == SchemaResolver.Mode.FOR_SERIALIZATION) {
-            return objectMapper.getSerializationConfig().introspect(javaType);
-        } else {
-            throw new IllegalStateException("Unknown schema resolver mode " + mode);
-        }
     }
 
     private boolean isAcceptedByAllPropertyFilters(

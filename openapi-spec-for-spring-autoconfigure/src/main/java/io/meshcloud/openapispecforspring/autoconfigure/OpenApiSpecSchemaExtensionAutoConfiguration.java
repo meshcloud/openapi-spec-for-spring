@@ -21,7 +21,6 @@
 
 package io.meshcloud.openapispecforspring.autoconfigure;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplierFactory;
 import io.meshcloud.openapispecforspring.common.schema.customizer.SchemaCustomizerForValidation;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaNameBuilder;
@@ -38,6 +37,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import tools.jackson.databind.json.JsonMapper;
 
 @EnableConfigurationProperties(Java8TimeTypeResolverConfigurationProperties.class)
 public class OpenApiSpecSchemaExtensionAutoConfiguration {
@@ -46,8 +46,8 @@ public class OpenApiSpecSchemaExtensionAutoConfiguration {
     public Java8TimeInitialSchemaBuilder defaultJava8TimeInitialSchemaBuilder(
             Java8TimeTypeResolverConfigurationProperties properties,
             // Use Spring Web's object mapper bean
-            Optional<ObjectMapper> objectMapper) {
-        return new DefaultJava8TimeInitialSchemaBuilder(properties, objectMapper.orElse(null));
+            Optional<JsonMapper> jsonMapper) {
+        return new DefaultJava8TimeInitialSchemaBuilder(properties, jsonMapper.orElse(null));
     }
 
     @Bean

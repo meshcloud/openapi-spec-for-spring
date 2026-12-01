@@ -21,7 +21,6 @@
 
 package io.meshcloud.openapispecforspring.common.schema.customizer;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import jakarta.validation.constraints.DecimalMax;
@@ -39,6 +38,7 @@ import jakarta.validation.constraints.Size;
 import java.lang.annotation.Annotation;
 import java.math.BigDecimal;
 import java.util.function.Consumer;
+import tools.jackson.databind.JavaType;
 
 public class SchemaCustomizerForValidation implements SchemaCustomizer {
 

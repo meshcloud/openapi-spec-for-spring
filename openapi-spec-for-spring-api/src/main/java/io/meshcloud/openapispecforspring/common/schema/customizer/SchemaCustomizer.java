@@ -21,12 +21,12 @@
 
 package io.meshcloud.openapispecforspring.common.schema.customizer;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.annotation.AnnotationsSupplier;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
 import io.meshcloud.openapispecforspring.common.util.OpenApiOrderedUtils;
 import io.meshcloud.openapispecforspring.model.media.Schema;
 import java.util.function.Consumer;
+import tools.jackson.databind.JavaType;
 
 /**
  * Customizer for {@link Schema}. Run AFTER the initial schema is built

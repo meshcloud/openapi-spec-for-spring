@@ -22,13 +22,12 @@ dependencies {
   testImplementation('org.springframework.boot:spring-boot-starter-security')
   testImplementation('org.springframework.boot:spring-boot-starter-hateoas')
   testImplementation('org.springframework.boot:spring-boot-data-commons')
-  testImplementation('org.springframework.boot:spring-boot-jackson2')
   testImplementation('org.springframework.boot:spring-boot-restclient')
   testImplementation('org.springframework.boot:spring-boot-resttestclient')
   testImplementation('commons-io:commons-io')
   testImplementation('org.jetbrains.kotlin:kotlin-stdlib')
   testImplementation('org.jetbrains.kotlin:kotlin-reflect')
-  testImplementation('com.fasterxml.jackson.module:jackson-module-kotlin')
+  testImplementation('tools.jackson.module:jackson-module-kotlin')
   testImplementation('com.google.code.findbugs:jsr305')
   testImplementation('jakarta.servlet:jakarta.servlet-api')
   testImplementation('jakarta.validation:jakarta.validation-api')
@@ -53,7 +52,7 @@ testing {
     yamlTest(JvmTestSuite) {
       dependencies {
         implementation(sourceSets.test.output)
-        implementation('com.fasterxml.jackson.dataformat:jackson-dataformat-yaml')
+        implementation('tools.jackson.dataformat:jackson-dataformat-yaml')
       }
     }
     // The parser brings YAML too, so it checks the expected files, which equal the served specs.

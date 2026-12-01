@@ -20,8 +20,8 @@
 
 package io.meshcloud.openapispecforspring.hateoas;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.meshcloud.openapispecforspring.common.schema.resolver.SchemaResolver;
+import tools.jackson.databind.JavaType;
 
 @FunctionalInterface
 public interface HalSchemaNameBuilder {
