@@ -1,22 +1,19 @@
 locals {
-  default_branch = "spring-boot-3.x"
+  default_branch = "spring-boot-4.x"
 
   admin_bypass_actors = [
     { actor_id = 0, actor_type = "OrganizationAdmin" }, # GitHub stores 0 for the role-based org admin actor
     { actor_id = 5, actor_type = "RepositoryRole" },    # admin role
   ]
 
-  # Dependabot fails on a target branch that does not exist yet.
   maintained_branches = {
     "spring-boot-3.x" = {
-      dependabot = true
       ignored_majors = {
         reason       = "The next majors are Spring Boot 4, Spring Framework 7 and Jackson 3, which belong to another branch."
         dependencies = ["org.springframework*", "com.fasterxml.jackson*", "tools.jackson*"]
       }
     }
     "spring-boot-4.x" = {
-      dependabot = false
       ignored_majors = {
         reason       = "The next majors are Spring Boot 5, Spring Framework 8 and Jackson 4, which belong to another branch."
         dependencies = ["org.springframework*", "tools.jackson*"]

@@ -84,8 +84,14 @@ off.
 
 ## Branches and versions
 
-Each Spring Boot major version has its own branch, for example `spring-boot-4.x`. The Spring Boot major is part of the
-artifactId, for example `openapi-spec-for-spring-boot4-starter`.
+Each Spring Boot major version has its own branch. The Spring Boot major is part of the artifactId:
+
+| Spring Boot | Branch                                                                                         | Artifacts                         |
+|-------------|------------------------------------------------------------------------------------------------|-----------------------------------|
+| 4           | `spring-boot-4.x`, the default branch                                                          | `openapi-spec-for-spring-boot4-*` |
+| 3           | [`spring-boot-3.x`](https://github.com/meshcloud/openapi-spec-for-spring/tree/spring-boot-3.x) | `openapi-spec-for-spring-boot3-*` |
+
+For Spring Boot 3, read the README on the `spring-boot-3.x` branch.
 
 A release is a tag `<branch>-v<semver>` on that branch, for example `spring-boot-4.x-v1.0.0`. The artifact version is
 the semver part, here `1.0.0`.

@@ -50,9 +50,53 @@ updates:
     commit-message:
       prefix: chore
 
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: spring-boot-4.x
+    schedule:
+      interval: weekly
+    # A compromised release is usually pulled within days of publication.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+          - major
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: gradle
+    directories:
+      - /
+      - /build-plugins
+      - /platforms
+    target-branch: spring-boot-4.x
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      gradle:
+        patterns:
+          - "*"
+    # The next majors are Spring Boot 5, Spring Framework 8 and Jackson 4, which belong to another branch.
+    ignore:
+      - dependency-name: "org.springframework*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "tools.jackson*"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: chore
+
   - package-ecosystem: terraform
     directory: /infra/github
-    target-branch: spring-boot-3.x
+    target-branch: spring-boot-4.x
     schedule:
       interval: weekly
     cooldown:
