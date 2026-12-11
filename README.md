@@ -4,6 +4,11 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x&metric=alert_status)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x&metric=coverage)](https://sonarcloud.io/summary/overall?id=meshcloud_openapi-spec-for-spring&branch=spring-boot-3.x)
 
+> [!WARNING]
+> This branch for Spring Boot 3 gets little maintenance now. New features and most fixes go to the
+> [`spring-boot-4.x`](https://github.com/meshcloud/openapi-spec-for-spring/tree/spring-boot-4.x) branch, which builds
+> the `openapi-spec-for-spring-boot4-*` artifacts for Spring Boot 4.
+
 This library builds an [OpenAPI 3](https://github.com/OAI/OpenAPI-Specification) spec at runtime for a
 [Spring Boot](https://spring.io/projects/spring-boot) application. It reads the Spring WebMVC handler methods and
 their [Swagger annotations](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-annotations).
