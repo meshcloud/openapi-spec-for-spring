@@ -1,0 +1,89 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "API for App67",
+    "version": "unknown"
+  },
+  "paths": {
+    "/workspaces": {
+      "post": {
+        "operationId": "createWorkspaceV_1_2",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200_204"
+          },
+          "201": {
+            "description": "Default response",
+            "content": {
+              "application/vnd.example.workspace.v2+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/App67Controller.WorkspaceV2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspaces/{name}": {
+      "delete": {
+        "operationId": "deleteWorkspace",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/name"
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/200_204"
+          }
+        }
+      }
+    },
+    "/workspaces/{name}/tags": {
+      "delete": {
+        "operationId": "deleteWorkspaceTags",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/name"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Default response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "name": {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "200_204": {
+        "description": "Default response",
+        "content": {
+          "application/vnd.example.workspace.v1+json": {}
+        }
+      }
+    },
+    "schemas": {
+      "App67Controller.WorkspaceV2": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

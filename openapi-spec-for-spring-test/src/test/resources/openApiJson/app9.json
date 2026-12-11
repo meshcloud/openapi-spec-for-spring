@@ -191,7 +191,10 @@
     },
     "responses": {
       "200": {
-        "description": "Default response"
+        "description": "Default response",
+        "content": {
+          "text/html": {}
+        }
       }
     },
     "schemas": {

@@ -35,6 +35,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 import org.jspecify.annotations.Nullable;
+import org.springframework.http.MediaType;
 
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class AbstractSpringWebHandlerMethod implements HandlerMethod {
@@ -111,6 +112,8 @@ public abstract class AbstractSpringWebHandlerMethod implements HandlerMethod {
     @Getter
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     public static class SpringWebResponse implements Response {
+        private static final Set<String> SINGLE_ALL_VALUE = Set.of(MediaType.ALL_VALUE);
+
         private final String responseCode;
         private final Set<String> producesContentTypes;
         private final Optional<Type> type;
@@ -122,10 +125,10 @@ public abstract class AbstractSpringWebHandlerMethod implements HandlerMethod {
         @Override
         public void customize(ApiResponse apiResponse) {
             Content content = apiResponse.getContent();
-            boolean hasEmptyContent = content != null
-                    && content.size() == 1
+            boolean hasOnlyEmptyPlaceholder = content != null
+                    && content.keySet().equals(SINGLE_ALL_VALUE)
                     && content.values().stream().allMatch(HasIsEmpty::isEmpty);
-            if (hasEmptyContent && shouldClearContent(content)) {
+            if (hasOnlyEmptyPlaceholder && shouldClearContent(content)) {
                 apiResponse.setContent(null);
             }
         }
