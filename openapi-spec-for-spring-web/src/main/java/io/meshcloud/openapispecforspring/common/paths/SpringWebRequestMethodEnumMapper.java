@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 public class SpringWebRequestMethodEnumMapper {
     public Set<RequestMethod> map(Collection<org.springframework.web.bind.annotation.RequestMethod> requestMethods) {
         return requestMethods.stream()
+                .filter(requestMethod -> requestMethod != org.springframework.web.bind.annotation.RequestMethod.QUERY)
                 .map(Enum::name)
                 .map(RequestMethod::valueOf)
                 .collect(Collectors.toSet());
