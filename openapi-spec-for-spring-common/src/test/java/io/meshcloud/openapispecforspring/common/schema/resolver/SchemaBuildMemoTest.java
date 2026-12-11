@@ -48,9 +48,9 @@ class SchemaBuildMemoTest {
         });
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {
-            CompletableFuture.allOf(
-                            CompletableFuture.runAsync(build, executor), CompletableFuture.runAsync(build, executor))
-                    .get(10, TimeUnit.SECONDS);
+            CompletableFuture<Void> firstBuild = CompletableFuture.runAsync(build, executor);
+            CompletableFuture<Void> secondBuild = CompletableFuture.runAsync(build, executor);
+            CompletableFuture.allOf(firstBuild, secondBuild).get(10, TimeUnit.SECONDS);
         } finally {
             executor.shutdownNow();
         }
