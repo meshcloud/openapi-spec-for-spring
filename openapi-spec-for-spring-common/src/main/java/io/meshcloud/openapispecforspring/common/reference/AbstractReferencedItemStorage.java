@@ -311,7 +311,7 @@ public abstract class AbstractReferencedItemStorage<T extends HasReference<T>> {
 
         @Override
         public boolean equals(Object obj) {
-            return obj instanceof Entry<?> && item.equals(((Entry<?>) obj).item);
+            return obj instanceof Entry<?> other && item.equals(other.item);
         }
 
         @Override
