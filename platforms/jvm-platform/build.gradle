@@ -24,7 +24,7 @@ dependencies {
     api('commons-io:commons-io:2.22.0')
     api('io.swagger.parser.v3:swagger-parser-v3:2.1.49')
 
-    api('com.google.errorprone:error_prone_core:2.53.0')
+    api('com.google.errorprone:error_prone_core:2.54.0')
     api('com.uber.nullaway:nullaway:0.14.4')
   }
 }
